@@ -1,0 +1,200 @@
+:root {
+    --bg-color: #1a1a2e;
+    --card-color: #16213e;
+    --accent-x: #e94560;
+    --accent-o: #4ee2ec;
+    --text-color: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: var(--card-color);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 360px;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Scoreboard Styles */
+.scoreboard {
+    display: flex;
+    justify-content: space-between;
+    background: var(--bg-color);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #222244;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.score-box span:first-child {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8a8a9e;
+    margin-bottom: 4px;
+}
+
+.score-box span:last-child {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#score-p1 { color: var(--accent-x); }
+#score-p2 { color: var(--accent-o); }
+#score-ties { color: #fff; }
+
+/* Buttons */
+.btn {
+    background: #0f3460;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 10px 0;
+    width: 100%;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+    background: #1f4068;
+    transform: translateY(-2px);
+}
+
+.reset-btn { background-color: #e94560; }
+.reset-btn:hover { background-color: #ff5773; }
+.back-btn { background-color: #4e4e50; }
+.back-btn:hover { background-color: #6e6e70; }
+
+.status {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Grid Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    background-color: var(--bg-color);
+    height: 90px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.cell:hover {
+    background-color: #222244;
+}
+
+.cell.x::before {
+    content: 'X';
+    color: var(--accent-x);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.o::before {
+    content: 'O';
+    color: var(--accent-o);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cell.win {
+    background-color: #28a745 !important;
+    animation: pulse 1s infinite alternate;
+}
+
+/* Overlay Pop-up */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.overlay-content {
+    background: var(--card-color);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    animation: scaleUp 0.4s ease-out;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse {
+    from { box-shadow: 0 0 10px #28a745; }
+    to { box-shadow: 0 0 20px #28a745; }
+}
